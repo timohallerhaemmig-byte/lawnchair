@@ -583,3 +583,63 @@ Erst nach der Grundversion:
 - Ein lokaler Testlauf war in dieser Arbeitsumgebung nicht möglich, weil die Repository-Dateien nicht in eine lokale Node-Testumgebung übertragen werden konnten (ausgehende Namensauflösung zu GitHub war nicht verfügbar).
 - Die Pfadprüfung des Quellindex ist erfolgt: 101 referenzierte Code-/Layout-/Testpfade, davon 101 im aktuellen Git-Baum vorhanden.
 - Ein echter ADB-Gerätetest ist weiterhin offen und setzt ein angeschlossenes, freigegebenes Gerät oder einen Emulator voraus.
+
+---
+
+## 13. Verbindliches Arbeitsmodell: Oberfläche zuerst, Lawnchair erhalten
+
+### 13.1 Grundentscheidung
+
+**Lawnchair 16 / Launcher3 bleibt unser Launcher.** Wir bauen keinen neuen Launcher neben Lawnchair und portieren nicht dessen Funktionen in eine eigene App.
+
+Der Normalfall ist eine gezielte Änderung der bestehenden Oberfläche. Vorhandene Funktionalität, Gesten, Launcher-Zustände, Datenmodelle, Datenbank, Berechtigungen, Widgets, Suche, Quickstep und Systemeinstellungen bleiben erhalten.
+
+### 13.2 Was geändert werden darf
+
+- Layouts, Abstände, Grössen, Typografie, Farben, Formen, Icons und visuelle Hierarchie.
+- Bestehende Views oder Compose-Oberflächen dort, wo die gewünschte Gestaltung es erfordert.
+- Zustandsdarstellung und Animationen, sofern Verhalten und Bedienbarkeit erhalten bleiben.
+- Kleine technische Anpassungen, die für die Oberfläche zwingend notwendig sind.
+
+### 13.3 Was nicht ohne Not geändert wird
+
+- Launcher3-/Lawnchair-Kernlogik und Lebenszyklus.
+- Workspace-, Ordner-, App-, Widget- und Suchmodelle.
+- Datenbank-Schema, Speicherung, Migration und Backup.
+- Android-Manifest, Permissions, Intents und Systemintegration.
+- Gesten- und Quickstep-Verhalten.
+- Bibliotheken, Build-Module und Abhängigkeiten.
+
+Jede solche Änderung braucht einen konkreten technischen Grund, eine Untersuchung der Folgen und passende Regressionstests. Ein gewünschter visueller Effekt allein rechtfertigt keinen unnötigen Umbau der Kernarchitektur.
+
+### 13.4 Standardablauf für jeden Änderungswunsch im Chat
+
+1. Der Nutzer beschreibt die gewünschte Oberfläche oder das gewünschte Verhalten in normaler Sprache und kann Screenshots oder Referenzbilder anhängen.
+2. Der Assistent untersucht die betroffenen bestehenden Screens, Ressourcen, Views/Compose-Komponenten, Aufrufer und Tests direkt im GitHub-Repository.
+3. Der Assistent legt vor der Änderung fest, welche vorhandenen Bausteine weiterverwendet werden und welche kleinstmögliche Änderung nötig ist.
+4. Die Umsetzung erfolgt direkt auf dem Branch our-launcher-dev. Keine Aufforderung an den Nutzer, Code manuell einzufügen oder Dateien lokal zu bearbeiten.
+5. Der Assistent kontrolliert den Git-Diff, prüft betroffene Interaktionen und führt verfügbare automatisierte Tests bzw. CI-Prüfungen aus.
+6. Der Assistent berichtet den Commit, die tatsächlich ausgeführten Prüfungen und alle offenen Gerätetests. Nicht durchgeführte Prüfungen werden niemals als bestanden dargestellt.
+
+### 13.5 Native Laufzeit und Chat
+
+Der Chat ist unser Arbeits- und Programmierkanal: Quellcode kann direkt im GitHub-Branch untersucht und geändert werden. Eine native Android-Laufzeit kann dagegen nicht innerhalb des Chatfensters ausgeführt werden.
+
+Daraus folgt:
+- Für die normale Oberflächenentwicklung ist kein lokales Setup des Nutzers erforderlich.
+- Quellcode-Reviews, Layoutänderungen, Commits und verfügbare CI-Builds laufen direkt über GitHub.
+- Für echte Geräteeigenschaften, Widgets, Systemleisten, Quickstep und Touch-Verhalten ist später ein Emulator oder Android-Gerät als Laufzeit-Testziel nötig.
+- Screenshots können im Chat als Referenz eingebracht und von dort aus in konkrete Änderungen übersetzt werden.
+- Launcher Studio ist ein optionales Werkzeug zur Gerätebeobachtung und Inspektion, keine Voraussetzung für die Zusammenarbeit und kein Ersatz für den nativen Launcher.
+
+### 13.6 Abnahmeprinzip
+
+Eine Oberflächenänderung ist erst abgeschlossen, wenn sie:
+- auf der vorhandenen Lawnchair-Architektur aufbaut,
+- keine unbeabsichtigten Funktionsverluste verursacht,
+- auf relevanten Bildschirmgrössen geprüft ist,
+- die betroffenen Zustände und Interaktionen berücksichtigt,
+- durch einen nachvollziehbaren GitHub-Diff und einen Commit dokumentiert ist,
+- ihren Teststatus ehrlich ausweist.
+
+**Priorität des Projekts:** 1. Lawnchair-Funktionalität bewahren, 2. die gewünschte Oberfläche sauber umsetzen, 3. nur zwingend notwendige technische Anpassungen vornehmen, 4. zusätzliche Entwicklungswerkzeuge wie Launcher Studio ergänzen.
