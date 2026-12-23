@@ -34,6 +34,8 @@ Die Referenz enthält illustrative Fortschritts-, Datums-, Zitat- und Musikkarte
 - Hochformat: unterer Dock-Bereich; Querformat mit vertikalem Dock: seitlicher Bereich.
 - Bestehende Transparenz-, Farb-, Radius- und Insets-Regler erhalten.
 - Auf Nullgrösse, deaktiviertes Dock und extreme Insets sicher reagieren.
+- Für geöffnete Ordner die vorhandene Farb-/Deckkraftsteuerung mit hoher Restdeckkraft nutzen; die geschlossene Ordner-Vorschau bleibt sichtbar wallpaperbezogen, aber nicht dominant.
+- Gleiche grosszügige Ordner-Rundung auf älteren und neueren Android-Versionen verwenden.
 - Keine Änderung an Hotseat-Paging, QSB, Icon-Zellen oder Touch-Dispatch.
 
 ### Schritt 2 – Workspace-Elemente prüfen
@@ -66,4 +68,5 @@ Die Referenz enthält illustrative Fortschritts-, Datums-, Zitat- und Musikkarte
 - [ ] Ein deaktiviertes oder degeneriertes Dock zeichnet keine Vollbildfläche.
 - [ ] Dock-Icons, QSB, Paging und Touch-Dispatch bleiben unverändert.
 - [ ] Tests decken Hochformat, vertikales Dock und Null-/Degenerationsfälle ab.
+- [ ] Ordner-Deckkraft-Defaults überschreiben keine gespeicherten Nutzerwerte.
 - [ ] Native Laufzeitansicht wurde auf Emulator/Gerät geprüft oder als offen dokumentiert.
