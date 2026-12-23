@@ -27,6 +27,7 @@ import app.lawnchair.util.isOnePlusStock
 import com.android.launcher3.InvariantDeviceProfile
 import com.android.launcher3.InvariantDeviceProfile.INDEX_DEFAULT
 import com.android.launcher3.LauncherAppState
+import com.android.launcher3.R
 import com.android.launcher3.dagger.ApplicationContext
 import com.android.launcher3.dagger.LauncherAppComponent
 import com.android.launcher3.dagger.LauncherAppSingleton
@@ -178,13 +179,30 @@ class PreferenceManager @Inject constructor(
     val hotseatQsbCornerRadius = FloatPref("pref_hotseatQsbCornerRadius", 1F, recreate)
     val hotseatQsbAlpha = IntPref("pref_searchHotseatTranparency", 100, recreate)
     val hotseatQsbStrokeWidth = FloatPref("pref_searchStrokeWidth", 0F, recreate)
-    val hotseatBG = BoolPref("pref_hotseatBG", false, recreate)
-    val hotseatBGHorizontalInsetLeft = IntPref("pref_hotseatBGHRinsetLeft", 0, recreate)
-    val hotseatBGVerticalInsetTop = IntPref("pref_hotseatBGVRinsetTop", 0, recreate)
-    val hotseatBGHorizontalInsetRight = IntPref("pref_hotseatBGHRinsetRight", 0, recreate)
-    val hotseatBGVerticalInsetBottom = IntPref("pref_hotseatBGVRinsetBottom", 0, recreate)
+    // The default dock uses a restrained glass surface; explicit user choices remain untouched.
+    val hotseatBG = BoolPref("pref_hotseatBG", true, recreate)
+    val hotseatBGHorizontalInsetLeft = IntPref(
+        "pref_hotseatBGHRinsetLeft",
+        context.resources.getDimensionPixelSize(R.dimen.hotseat_glass_background_inset),
+        recreate,
+    )
+    val hotseatBGVerticalInsetTop = IntPref(
+        "pref_hotseatBGVRinsetTop",
+        context.resources.getDimensionPixelSize(R.dimen.hotseat_glass_background_inset),
+        recreate,
+    )
+    val hotseatBGHorizontalInsetRight = IntPref(
+        "pref_hotseatBGHRinsetRight",
+        context.resources.getDimensionPixelSize(R.dimen.hotseat_glass_background_inset),
+        recreate,
+    )
+    val hotseatBGVerticalInsetBottom = IntPref(
+        "pref_hotseatBGVRinsetBottom",
+        context.resources.getDimensionPixelSize(R.dimen.hotseat_glass_background_inset),
+        recreate,
+    )
 
-    val hotseatBGAlpha = IntPref("pref_hotseatBGTransparency", 100, recreate)
+    val hotseatBGAlpha = IntPref("pref_hotseatBGTransparency", 28, recreate)
 
     val enableWallpaperBlur = BoolPref("pref_enableWallpaperBlur", false, recreate)
     val wallpaperBlur = IntPref("pref_wallpaperBlur", 25, recreate)

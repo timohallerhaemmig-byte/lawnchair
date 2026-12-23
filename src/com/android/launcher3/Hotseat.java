@@ -43,6 +43,7 @@ import android.widget.FrameLayout;
 
 import androidx.annotation.IntDef;
 import androidx.annotation.Nullable;
+import androidx.annotation.VisibleForTesting;
 
 import com.android.launcher3.accessibility.DragAndDropAccessibilityDelegate;
 import com.android.launcher3.celllayout.CellLayoutLayoutParams;
@@ -55,6 +56,7 @@ import com.android.launcher3.util.MultiValueAlpha;
 import com.android.launcher3.views.ActivityContext;
 
 import java.io.PrintWriter;
+import java.util.Arrays;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
@@ -116,6 +118,8 @@ public class Hotseat extends FrameLayout implements Insettable {
     private final HotseatPagedView mPagedView;
     private final PageIndicatorDots mPageIndicator;
     private final int mPageIndicatorHeight;
+    private GradientDrawable mHotseatBackgroundDrawable;
+    private int[] mLastHotseatBackgroundInsets;
 
     private final ActivityContext mActivity;
 
@@ -204,29 +208,124 @@ public class Hotseat extends FrameLayout implements Insettable {
     }
 
     private void setUpBackground() {
-        if(!preferenceManager.getHotseatBG().get()) return;
+        if (!preferenceManager.getHotseatBG().get()) {
+            setBackground(null);
+            return;
+        }
 
         var bgColor = PreferenceCacheExtensionsKt.firstCached(preferenceManager2.getHotseatBackgroundColor());
-        var transparency = preferenceManager.getHotseatBGAlpha().get();
-        var alphaValue = (transparency * 255) / 100;
-        var baseColor = bgColor.getColorPreferenceEntry().getLightColor().invoke(getContext());
-        var finalColor = Color.argb(alphaValue, Color.red(baseColor), Color.green(baseColor), Color.blue(baseColor));
-        int insetHorizontalLeft = preferenceManager.getHotseatBGHorizontalInsetLeft().get();
-        int insetHorizontalRight = preferenceManager.getHotseatBGHorizontalInsetRight().get();
-        int insetVerticalTop = preferenceManager.getHotseatBGVerticalInsetTop().get();
-        int insetVerticalBottom = preferenceManager.getHotseatBGVerticalInsetBottom().get();
+        int baseColor = bgColor.getColorPreferenceEntry().getLightColor().invoke(getContext());
+        // ColorOption.Default uses transparent zero as a sentinel for the launcher-managed color.
+        if (Color.alpha(baseColor) == 0) {
+            baseColor = Color.WHITE;
+        }
+
+        int transparency = Math.max(5, Math.min(100, preferenceManager.getHotseatBGAlpha().get()));
+        int alphaValue = (transparency * 255) / 100;
+        int highlightColor = blendWithWhite(baseColor, 0.42f);
         float cornerRadiusDp = PreferenceCacheExtensionsKt.firstCached(
                 preferenceManager2.getHotseatBackgroundCornerRadius());
         float cornerRadius = TypedValue.applyDimension(
                 TypedValue.COMPLEX_UNIT_DIP,
                 cornerRadiusDp,
                 getResources().getDisplayMetrics());
-        GradientDrawable background = new GradientDrawable();
-        background.setColor(finalColor);
-        background.setCornerRadius(cornerRadius);
-        InsetDrawable bg = new InsetDrawable(background,
-                insetHorizontalLeft, insetVerticalTop, insetHorizontalRight, insetVerticalBottom);
-        setBackground(bg);
+
+        mHotseatBackgroundDrawable = new GradientDrawable(
+                GradientDrawable.Orientation.TL_BR,
+                new int[] {
+                        Color.argb(alphaValue, Color.red(highlightColor),
+                                Color.green(highlightColor), Color.blue(highlightColor)),
+                        Color.argb(Math.round(alphaValue * 0.72f), Color.red(baseColor),
+                                Color.green(baseColor), Color.blue(baseColor))
+                });
+        mHotseatBackgroundDrawable.setCornerRadius(cornerRadius);
+        int strokeWidth = Math.max(1, Math.round(TypedValue.applyDimension(
+                TypedValue.COMPLEX_UNIT_DIP, 1f, getResources().getDisplayMetrics())));
+        mHotseatBackgroundDrawable.setStroke(
+                strokeWidth, Color.argb(Math.min(180, alphaValue + 90), 255, 255, 255));
+
+        // Hotseat itself spans the launcher bounds. Apply the glass only after measuring the dock.
+        mLastHotseatBackgroundInsets = null;
+        setBackground(null);
+    }
+
+    private static int blendWithWhite(int color, float amount) {
+        float blend = Math.max(0f, Math.min(1f, amount));
+        return Color.rgb(
+                Math.round(Color.red(color) + (255 - Color.red(color)) * blend),
+                Math.round(Color.green(color) + (255 - Color.green(color)) * blend),
+                Math.round(Color.blue(color) + (255 - Color.blue(color)) * blend));
+    }
+
+    private void updateHotseatBackgroundBounds(DeviceProfile dp) {
+        if (mHotseatBackgroundDrawable == null) {
+            return;
+        }
+
+        int[] insets = calculateBackgroundInsets(
+                getWidth(),
+                getHeight(),
+                dp.isVerticalBarLayout(),
+                dp.hotseatBarSizePx,
+                preferenceManager.getHotseatBGHorizontalInsetLeft().get(),
+                preferenceManager.getHotseatBGVerticalInsetTop().get(),
+                preferenceManager.getHotseatBGHorizontalInsetRight().get(),
+                preferenceManager.getHotseatBGVerticalInsetBottom().get());
+
+        if (insets == null) {
+            if (mLastHotseatBackgroundInsets != null) {
+                setBackground(null);
+                mLastHotseatBackgroundInsets = null;
+            }
+            return;
+        }
+
+        if (!Arrays.equals(mLastHotseatBackgroundInsets, insets)) {
+            setBackground(new InsetDrawable(
+                    mHotseatBackgroundDrawable, insets[0], insets[1], insets[2], insets[3]));
+            mLastHotseatBackgroundInsets = insets;
+        }
+    }
+
+    @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)
+    static int[] calculateBackgroundInsets(
+            int width,
+            int height,
+            boolean verticalBar,
+            int barSize,
+            int customLeft,
+            int customTop,
+            int customRight,
+            int customBottom) {
+        if (width <= 0 || height <= 0 || barSize <= 0) {
+            return null;
+        }
+
+        int axisSize = verticalBar ? width : height;
+        if (barSize >= axisSize) {
+            return null;
+        }
+
+        int left = Math.max(0, customLeft);
+        int top = Math.max(0, customTop);
+        int right = Math.max(0, customRight);
+        int bottom = Math.max(0, customBottom);
+
+        if (verticalBar) {
+            left += axisSize - barSize;
+        } else {
+            top += axisSize - barSize;
+        }
+
+        left = Math.min(width, left);
+        top = Math.min(height, top);
+        right = Math.min(Math.max(0, width - left), right);
+        bottom = Math.min(Math.max(0, height - top), bottom);
+
+        if (width - left - right <= 0 || height - top - bottom <= 0) {
+            return null;
+        }
+        return new int[] {left, top, right, bottom};
     }
 
     /** Provides translation X for hotseat icons for the channel. */
@@ -621,6 +720,7 @@ public class Hotseat extends FrameLayout implements Insettable {
         int bottom = height - dp.getQsbOffsetY();
         int top = bottom - dp.getHotseatProfile().getQsbHeight();
         mQsb.layout(left, top, right, bottom);
+        updateHotseatBackgroundBounds(dp);
     }
 
     /**

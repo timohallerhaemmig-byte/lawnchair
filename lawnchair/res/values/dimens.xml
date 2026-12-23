@@ -17,6 +17,8 @@
 
 <resources>
     <!-- Hotseat -->
+    <dimen name="hotseat_glass_background_inset">12dp</dimen>
+    <dimen name="hotseat_glass_corner_radius">28dp</dimen>
     <dimen name="dynamic_grid_hotseat_top_padding">0dp</dimen>
     <dimen name="dynamic_grid_hotseat_bottom_padding">62dp</dimen>
     <dimen name="dynamic_grid_hotseat_bottom_non_tall_padding">15dp</dimen>
