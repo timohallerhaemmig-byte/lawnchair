@@ -30,11 +30,10 @@ Die Referenz enthält illustrative Fortschritts-, Datums-, Zitat- und Musikkarte
 
 ### Schritt 1 – Dock als erste native Glasfläche
 - Bestehende Hotseat-Hintergrundfunktion wiederverwenden.
-- Glasfläche innerhalb der echten Hotseat-View zeichnen, niemals über der gesamten Launcher-Fläche.
-- Hochformat: Die View ist bereits auf die Dockhöhe begrenzt; die Fläche nutzt diese lokale Höhe mit den persönlichen Insets.
-- Querformat mit vertikalem Dock: Die View-Breite enthält zusätzlich den System-Edge-Inset; nur dieser wird auf der dockabgewandten Seite ausgespart.
-- Seascape (Rotation 270°) verlegt die seitliche Glasfläche korrekt auf die linke Seite.
-- Das Suchfeld bleibt Teil der reservierten Hotseat-Fläche, wenn Lawnchair es dort anzeigt.
+- Glasfläche direkt auf den vorhandenen Icon-Container legen, nicht auf die ganze Hotseat- oder Launcher-View.
+- DeviceProfile positioniert und bemisst diesen Container bereits für Hochformat, Querformat, Seascape und die jeweilige Dock-Konfiguration.
+- Das separate QSB erhält keine zusätzliche Glasfläche und bleibt bedienbar; wenn es über dem Icon-Band liegt, bleibt seine eigene Darstellung bestehen.
+- Die Nutzer-Insets werden ausschliesslich innerhalb des gemessenen Icon-Containers angewendet.
 - Bestehende Transparenz-, Farb-, Radius- und Insets-Regler erhalten.
 - Auf Nullgrösse, deaktiviertes Dock und extreme Insets sicher reagieren.
 - Für geöffnete Ordner die vorhandene Farb-/Deckkraftsteuerung mit hoher Restdeckkraft nutzen; die geschlossene Ordner-Vorschau bleibt sichtbar wallpaperbezogen, aber nicht dominant.
@@ -65,12 +64,12 @@ Die Referenz enthält illustrative Fortschritts-, Datums-, Zitat- und Musikkarte
 
 ## Erster Änderungssatz – Abnahmekriterien
 
-- [ ] Glasfläche ist auf die lokale, tatsächlich gemessene Hotseat-View-Geometrie begrenzt.
-- [ ] Horizontaler und vertikaler Dock-Bereich werden unterschiedlich berechnet.
-- [ ] Vertikales Dock wird im Seascape links, sonst rechts gezeichnet.
+- [ ] Glasfläche ist auf den gemessenen Icon-Container begrenzt.
+- [ ] Hoch- und Querformat verwenden die bereits vom DeviceProfile berechneten Container-Masse.
+- [ ] Das separate QSB wird nicht durch die Glasfläche überzeichnet.
 - [ ] Benutzerdefinierte Insets bleiben wirksam und werden sicher begrenzt.
 - [ ] Ein deaktiviertes oder degeneriertes Dock zeichnet keine Vollbildfläche.
 - [ ] Dock-Icons, QSB, Paging und Touch-Dispatch bleiben unverändert.
-- [ ] Tests decken Hochformat, vertikales Dock und Null-/Degenerationsfälle ab.
+- [ ] Tests decken horizontale und vertikale Icon-Container sowie Null-/übermässige Insets ab.
 - [ ] Ordner-Deckkraft-Defaults überschreiben keine gespeicherten Nutzerwerte.
 - [ ] Native Laufzeitansicht wurde auf Emulator/Gerät geprüft oder als offen dokumentiert.

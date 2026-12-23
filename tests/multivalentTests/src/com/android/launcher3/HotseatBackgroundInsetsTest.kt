@@ -28,32 +28,24 @@ import org.junit.runner.RunWith
 class HotseatBackgroundInsetsTest {
 
     @Test
-    fun horizontalDockUsesBottomHotseatBoundsAndUserInsets() {
+    fun horizontalDockIconBandUsesItsMeasuredBoundsAndUserInsets() {
         assertArrayEquals(
             intArrayOf(24, 12, 24, 20),
-            Hotseat.calculateBackgroundInsets(1080, 380, false, false, 380, 24, 12, 24, 20),
+            Hotseat.calculateBackgroundInsets(1032, 116, 24, 12, 24, 20),
         )
     }
 
     @Test
-    fun verticalDockUsesRightSideOutsideSeascapeAndUserInsets() {
+    fun verticalDockIconBandUsesItsMeasuredBoundsAndUserInsets() {
         assertArrayEquals(
-            intArrayOf(40, 18, 16, 18),
-            Hotseat.calculateBackgroundInsets(444, 1080, true, false, 420, 16, 18, 16, 18),
+            intArrayOf(16, 18, 16, 18),
+            Hotseat.calculateBackgroundInsets(92, 1080, 16, 18, 16, 18),
         )
     }
 
     @Test
-    fun verticalDockUsesLeftSideInSeascapeAndUserInsets() {
-        assertArrayEquals(
-            intArrayOf(16, 18, 40, 18),
-            Hotseat.calculateBackgroundInsets(444, 1080, true, true, 420, 16, 18, 16, 18),
-        )
-    }
-
-    @Test
-    fun disabledOrDegenerateDockDoesNotDrawFullScreenGlass() {
-        assertNull(Hotseat.calculateBackgroundInsets(1080, 380, false, false, 0, 0, 0, 0, 0))
-        assertNull(Hotseat.calculateBackgroundInsets(1080, 380, false, false, 381, 0, 0, 0, 0))
+    fun zeroSizedOrFullyInsetIconBandDoesNotDrawGlass() {
+        assertNull(Hotseat.calculateBackgroundInsets(0, 116, 0, 0, 0, 0))
+        assertNull(Hotseat.calculateBackgroundInsets(1032, 116, 600, 12, 600, 20))
     }
 }

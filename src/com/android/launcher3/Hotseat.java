@@ -209,7 +209,7 @@ public class Hotseat extends FrameLayout implements Insettable {
 
     private void setUpBackground() {
         if (!preferenceManager.getHotseatBG().get()) {
-            setBackground(null);
+            mIconsContainer.setBackground(null);
             return;
         }
 
@@ -244,9 +244,10 @@ public class Hotseat extends FrameLayout implements Insettable {
         mHotseatBackgroundDrawable.setStroke(
                 strokeWidth, Color.argb(Math.min(180, alphaValue + 90), 255, 255, 255));
 
-        // Hotseat itself spans the launcher bounds. Apply the glass only after measuring the dock.
+        // The icon container is already positioned and sized by DeviceProfile, independently
+        // of the QSB. Apply the glass only after its real bounds are known.
         mLastHotseatBackgroundInsets = null;
-        setBackground(null);
+        mIconsContainer.setBackground(null);
     }
 
     private static int blendWithWhite(int color, float amount) {
@@ -257,17 +258,14 @@ public class Hotseat extends FrameLayout implements Insettable {
                 Math.round(Color.blue(color) + (255 - Color.blue(color)) * blend));
     }
 
-    private void updateHotseatBackgroundBounds(DeviceProfile dp) {
+    private void updateHotseatBackgroundBounds() {
         if (mHotseatBackgroundDrawable == null) {
             return;
         }
 
         int[] insets = calculateBackgroundInsets(
-                getWidth(),
-                getHeight(),
-                dp.isVerticalBarLayout(),
-                dp.isSeascape(),
-                dp.hotseatBarSizePx,
+                mIconsContainer.getWidth(),
+                mIconsContainer.getHeight(),
                 preferenceManager.getHotseatBGHorizontalInsetLeft().get(),
                 preferenceManager.getHotseatBGVerticalInsetTop().get(),
                 preferenceManager.getHotseatBGHorizontalInsetRight().get(),
@@ -275,14 +273,14 @@ public class Hotseat extends FrameLayout implements Insettable {
 
         if (insets == null) {
             if (mLastHotseatBackgroundInsets != null) {
-                setBackground(null);
+                mIconsContainer.setBackground(null);
                 mLastHotseatBackgroundInsets = null;
             }
             return;
         }
 
         if (!Arrays.equals(mLastHotseatBackgroundInsets, insets)) {
-            setBackground(new InsetDrawable(
+            mIconsContainer.setBackground(new InsetDrawable(
                     mHotseatBackgroundDrawable, insets[0], insets[1], insets[2], insets[3]));
             mLastHotseatBackgroundInsets = insets;
         }
@@ -292,39 +290,20 @@ public class Hotseat extends FrameLayout implements Insettable {
     static int[] calculateBackgroundInsets(
             int width,
             int height,
-            boolean verticalBar,
-            boolean seascape,
-            int barSize,
             int customLeft,
             int customTop,
             int customRight,
             int customBottom) {
-        if (width <= 0 || height <= 0 || barSize <= 0) {
+        if (width <= 0 || height <= 0) {
             return null;
         }
 
-        int axisSize = verticalBar ? width : height;
-        // Horizontal Hotseat views are exactly barSize tall. Vertical ones include the system
-        // edge inset in their width, which is removed from the side opposite the screen edge.
-        if (barSize > axisSize) {
-            return null;
-        }
-
+        // DeviceProfile already sizes and positions mIconsContainer for the active orientation,
+        // including the dock side in seascape. Only user-selected visual insets remain here.
         int left = Math.max(0, customLeft);
         int top = Math.max(0, customTop);
         int right = Math.max(0, customRight);
         int bottom = Math.max(0, customBottom);
-
-        if (verticalBar) {
-            // In landscape the dock moves to the opposite side when the device rotates 270°.
-            if (seascape) {
-                right += axisSize - barSize;
-            } else {
-                left += axisSize - barSize;
-            }
-        } else {
-            top += axisSize - barSize;
-        }
 
         left = Math.min(width, left);
         top = Math.min(height, top);
@@ -729,7 +708,7 @@ public class Hotseat extends FrameLayout implements Insettable {
         int bottom = height - dp.getQsbOffsetY();
         int top = bottom - dp.getHotseatProfile().getQsbHeight();
         mQsb.layout(left, top, right, bottom);
-        updateHotseatBackgroundBounds(dp);
+        updateHotseatBackgroundBounds();
     }
 
     /**
