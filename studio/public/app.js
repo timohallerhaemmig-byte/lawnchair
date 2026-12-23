@@ -321,7 +321,7 @@ function showSelectedNode(node) {
   el.selectedFiles.replaceChildren();
 
   if (mapping) {
-    el.mappingConfidence.textContent = "EXAKTE ID";
+    el.mappingConfidence.textContent = "ID GEPRÜFT";
     el.mappingConfidence.classList.add("is-exact");
     const reason = document.createElement("p");
     reason.className = "source-reason";
@@ -382,8 +382,7 @@ function renderHierarchy(xml) {
 
       const row = document.createElement("button");
       row.type = "button";
-      row.className = "tree-node";
-      row.style.paddingInlineStart = String(6 + depth * 11) + "px";
+      row.className = "tree-node tree-depth-" + Math.min(depth, 12);
       row.title = className + (resource ? "\n" + resource : "");
       const kind = document.createElement("span");
       kind.className = "tree-kind";
