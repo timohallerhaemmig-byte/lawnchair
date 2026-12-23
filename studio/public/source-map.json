@@ -106,9 +106,9 @@
     },
     {
       "resourceName": "overview_panel",
-      "label": "Übersichtsbereich",
+      "label": "Overview-Platzhalter",
       "feature": "Recents und Launcher-Übersicht",
-      "layoutFiles": ["res/layout/launcher.xml", "lawnchair/res/layout/launcher.xml"],
+      "layoutFiles": ["res/layout/launcher.xml", "lawnchair/res/layout/launcher.xml", "res/layout/overview_panel.xml"],
       "files": [
         "src/com/android/launcher3/Launcher.java",
         "quickstep/src/com/android/quickstep/LauncherActivityInterface.java",
