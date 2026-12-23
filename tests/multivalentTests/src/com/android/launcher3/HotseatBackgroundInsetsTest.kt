@@ -30,30 +30,30 @@ class HotseatBackgroundInsetsTest {
     @Test
     fun horizontalDockUsesBottomHotseatBoundsAndUserInsets() {
         assertArrayEquals(
-            intArrayOf(24, 2032, 24, 20),
-            Hotseat.calculateBackgroundInsets(1080, 2400, false, false, 380, 24, 12, 24, 20),
+            intArrayOf(24, 12, 24, 20),
+            Hotseat.calculateBackgroundInsets(1080, 380, false, false, 380, 24, 12, 24, 20),
         )
     }
 
     @Test
     fun verticalDockUsesRightSideOutsideSeascapeAndUserInsets() {
         assertArrayEquals(
-            intArrayOf(1996, 18, 16, 18),
-            Hotseat.calculateBackgroundInsets(2400, 1080, true, false, 420, 16, 18, 16, 18),
+            intArrayOf(40, 18, 16, 18),
+            Hotseat.calculateBackgroundInsets(444, 1080, true, false, 420, 16, 18, 16, 18),
         )
     }
 
     @Test
     fun verticalDockUsesLeftSideInSeascapeAndUserInsets() {
         assertArrayEquals(
-            intArrayOf(16, 18, 1996, 18),
-            Hotseat.calculateBackgroundInsets(2400, 1080, true, true, 420, 16, 18, 16, 18),
+            intArrayOf(16, 18, 40, 18),
+            Hotseat.calculateBackgroundInsets(444, 1080, true, true, 420, 16, 18, 16, 18),
         )
     }
 
     @Test
     fun disabledOrDegenerateDockDoesNotDrawFullScreenGlass() {
-        assertNull(Hotseat.calculateBackgroundInsets(1080, 2400, false, false, 0, 0, 0, 0, 0))
-        assertNull(Hotseat.calculateBackgroundInsets(1080, 2400, false, false, 2400, 0, 0, 0, 0))
+        assertNull(Hotseat.calculateBackgroundInsets(1080, 380, false, false, 0, 0, 0, 0, 0))
+        assertNull(Hotseat.calculateBackgroundInsets(1080, 380, false, false, 381, 0, 0, 0, 0))
     }
 }

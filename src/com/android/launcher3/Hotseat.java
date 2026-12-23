@@ -304,7 +304,9 @@ public class Hotseat extends FrameLayout implements Insettable {
         }
 
         int axisSize = verticalBar ? width : height;
-        if (barSize >= axisSize) {
+        // Horizontal Hotseat views are exactly barSize tall. Vertical ones include the system
+        // edge inset in their width, which is removed from the side opposite the screen edge.
+        if (barSize > axisSize) {
             return null;
         }
 
