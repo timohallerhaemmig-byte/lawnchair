@@ -31,7 +31,8 @@ Die Referenz enthält illustrative Fortschritts-, Datums-, Zitat- und Musikkarte
 ### Schritt 1 – Dock als erste native Glasfläche
 - Bestehende Hotseat-Hintergrundfunktion wiederverwenden.
 - Glasfläche innerhalb der echten DeviceProfile-Dock-Geometrie zeichnen, niemals über der gesamten Launcher-Fläche.
-- Hochformat: unterer Dock-Bereich; Querformat mit vertikalem Dock: seitlicher Bereich.
+- Hochformat: unterer reservierter Hotseat-Bereich (inklusive integriertem Suchfeld, wenn aktiv); Querformat mit vertikalem Dock: seitlicher Bereich.
+- Seascape (Rotation 270°) verlegt die seitliche Glasfläche korrekt auf die linke Seite.
 - Bestehende Transparenz-, Farb-, Radius- und Insets-Regler erhalten.
 - Auf Nullgrösse, deaktiviertes Dock und extreme Insets sicher reagieren.
 - Für geöffnete Ordner die vorhandene Farb-/Deckkraftsteuerung mit hoher Restdeckkraft nutzen; die geschlossene Ordner-Vorschau bleibt sichtbar wallpaperbezogen, aber nicht dominant.
@@ -64,6 +65,7 @@ Die Referenz enthält illustrative Fortschritts-, Datums-, Zitat- und Musikkarte
 
 - [ ] Glasfläche ist auf die reale Dock-Geometrie begrenzt.
 - [ ] Horizontaler und vertikaler Dock-Bereich werden unterschiedlich berechnet.
+- [ ] Vertikales Dock wird im Seascape links, sonst rechts gezeichnet.
 - [ ] Benutzerdefinierte Insets bleiben wirksam und werden sicher begrenzt.
 - [ ] Ein deaktiviertes oder degeneriertes Dock zeichnet keine Vollbildfläche.
 - [ ] Dock-Icons, QSB, Paging und Touch-Dispatch bleiben unverändert.

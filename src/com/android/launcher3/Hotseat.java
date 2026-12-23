@@ -266,6 +266,7 @@ public class Hotseat extends FrameLayout implements Insettable {
                 getWidth(),
                 getHeight(),
                 dp.isVerticalBarLayout(),
+                dp.isSeascape(),
                 dp.hotseatBarSizePx,
                 preferenceManager.getHotseatBGHorizontalInsetLeft().get(),
                 preferenceManager.getHotseatBGVerticalInsetTop().get(),
@@ -292,6 +293,7 @@ public class Hotseat extends FrameLayout implements Insettable {
             int width,
             int height,
             boolean verticalBar,
+            boolean seascape,
             int barSize,
             int customLeft,
             int customTop,
@@ -312,7 +314,12 @@ public class Hotseat extends FrameLayout implements Insettable {
         int bottom = Math.max(0, customBottom);
 
         if (verticalBar) {
-            left += axisSize - barSize;
+            // In landscape the dock moves to the opposite side when the device rotates 270°.
+            if (seascape) {
+                right += axisSize - barSize;
+            } else {
+                left += axisSize - barSize;
+            }
         } else {
             top += axisSize - barSize;
         }
