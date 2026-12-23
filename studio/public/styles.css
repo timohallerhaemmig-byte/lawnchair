@@ -282,3 +282,17 @@ svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColo
   .index-version { display: none; }
   .toast { right: 12px; bottom: 12px; }
 }
+
+.tree-node.tree-depth-0 { padding-inline-start: 6px; }
+.tree-node.tree-depth-1 { padding-inline-start: 17px; }
+.tree-node.tree-depth-2 { padding-inline-start: 28px; }
+.tree-node.tree-depth-3 { padding-inline-start: 39px; }
+.tree-node.tree-depth-4 { padding-inline-start: 50px; }
+.tree-node.tree-depth-5 { padding-inline-start: 61px; }
+.tree-node.tree-depth-6 { padding-inline-start: 72px; }
+.tree-node.tree-depth-7 { padding-inline-start: 83px; }
+.tree-node.tree-depth-8 { padding-inline-start: 94px; }
+.tree-node.tree-depth-9 { padding-inline-start: 105px; }
+.tree-node.tree-depth-10 { padding-inline-start: 116px; }
+.tree-node.tree-depth-11 { padding-inline-start: 127px; }
+.tree-node.tree-depth-12 { padding-inline-start: 138px; }
