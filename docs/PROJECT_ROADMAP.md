@@ -573,3 +573,13 @@ Erst nach der Grundversion:
 | Version | Datum | Änderung |
 |---|---|---|
 | 1.1 | 23.12.2026 | Qualitätsgrundsätze gegen Try-and-Fail, belegbasierte Übernahmeanalyse, Studio-Sicherheitsregeln und Studio-Phasen ergänzt. |
+
+
+### Studio-Statusnachtrag 0.1 – Prüfstand
+
+- Die Studio-Testdatei enthält derzeit 14 automatisierte Testfälle für Geräteparser, Displaygrössen, Eingabevalidierung, lokale API, Cross-Origin-Schutz, Screenshot, Hierarchie und Geräteaktionen.
+- Die dedizierte GitHub-Actions-Workflow-Datei liegt unter .github/workflows/launcher-studio.yml und enthält Syntax-, JSON- und Node-Testschritte.
+- Für den aktuellen Branch-Head wurde über die verfügbare GitHub-Abfrage noch kein Workflow-Lauf zurückgegeben. Der Status der automatisierten Ausführung ist deshalb **offen**, nicht bestanden.
+- Ein lokaler Testlauf war in dieser Arbeitsumgebung nicht möglich, weil die Repository-Dateien nicht in eine lokale Node-Testumgebung übertragen werden konnten (ausgehende Namensauflösung zu GitHub war nicht verfügbar).
+- Die Pfadprüfung des Quellindex ist erfolgt: 101 referenzierte Code-/Layout-/Testpfade, davon 101 im aktuellen Git-Baum vorhanden.
+- Ein echter ADB-Gerätetest ist weiterhin offen und setzt ein angeschlossenes, freigegebenes Gerät oder einen Emulator voraus.
