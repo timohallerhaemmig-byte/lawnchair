@@ -1,7 +1,7 @@
 # Projekt- und Funktionsplan
 
 **Projekt:** Eigener Android-Launcher auf Basis von Lawnchair 16  
-**Plan-Version:** 1.0  
+**Plan-Version:** 1.2  
 **Stand:** 23. Dezember 2026  
 **Arbeitsbranch:** `our-launcher-dev`  
 **Dokumentstatus:** Verbindliche Arbeitsgrundlage; die technische Bestandsaufnahme ist begonnen, aber noch nicht abgeschlossen.
@@ -573,6 +573,7 @@ Erst nach der Grundversion:
 | Version | Datum | Änderung |
 |---|---|---|
 | 1.1 | 23.12.2026 | Qualitätsgrundsätze gegen Try-and-Fail, belegbasierte Übernahmeanalyse, Studio-Sicherheitsregeln und Studio-Phasen ergänzt. |
+| 1.2 | 23.12.2026 | Arbeitsmodell präzisiert: Lawnchair erhalten, Oberfläche zuerst ändern, Chat als direkter GitHub-Programmierkanal; native Gerätetests bleiben separate Abnahme. |
 
 
 ### Studio-Statusnachtrag 0.1 – Prüfstand
