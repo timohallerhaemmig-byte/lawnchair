@@ -1,0 +1,32 @@
+name: Launcher Studio checks
+
+on:
+  push:
+    branches:
+      - '*-dev'
+    paths:
+      - 'studio/**'
+      - '.github/workflows/launcher-studio.yml'
+  pull_request:
+    paths:
+      - 'studio/**'
+      - '.github/workflows/launcher-studio.yml'
+  workflow_dispatch:
+
+jobs:
+  studio-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check studio/server.js
+          node --check studio/public/app.js
+          node --check studio/server.test.js
+      - name: Validate source index JSON
+        run: node -e "JSON.parse(require('node:fs').readFileSync('studio/public/source-map.json', 'utf8'))"
+      - name: Run Studio tests
+        run: npm --prefix studio test
