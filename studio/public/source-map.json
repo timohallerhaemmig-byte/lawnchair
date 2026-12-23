@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 1,
+  "repository": "timohallerhaemmig-byte/lawnchair",
+  "branch": "our-launcher-dev",
+  "mappingPolicy": "Nur explizit geprüfte Android-Ressourcen-IDs erhalten eine exakte Zuordnung. Andere Elemente werden nicht automatisch einem Quelltext zugeordnet.",
+  "mappings": [
+    {
+      "resourceName": "launcher",
+      "label": "Launcher-Wurzel",
+      "feature": "Launcher-Lebenszyklus",
+      "layoutFiles": ["res/layout/launcher.xml", "lawnchair/res/layout/launcher.xml"],
+      "files": [
+        "src/com/android/launcher3/Launcher.java",
+        "lawnchair/src/app/lawnchair/LawnchairLauncher.kt",
+        "src/com/android/launcher3/LauncherRootView.java"
+      ],
+      "reason": "Die ID launcher ist in den beiden Launcher-Hauptlayouts als Wurzelansicht deklariert."
+    },
+    {
+      "resourceName": "drag_layer",
+      "label": "Drag Layer",
+      "feature": "Drag-and-drop",
+      "layoutFiles": ["res/layout/launcher.xml", "lawnchair/res/layout/launcher.xml"],
+      "files": [
+        "src/com/android/launcher3/dragndrop/DragLayer.java",
+        "src/com/android/launcher3/dragndrop/DragController.java",
+        "src/com/android/launcher3/Launcher.java"
+      ],
+      "reason": "Die ID drag_layer ist in den Launcher-Hauptlayouts dem nativen DragLayer zugeordnet."
+    },
+    {
+      "resourceName": "workspace",
+      "label": "Arbeitsfläche",
+      "feature": "Homescreen und Seiten",
+      "layoutFiles": [
+        "res/layout/launcher.xml",
+        "lawnchair/res/layout/launcher.xml",
+        "res/layout/launcher_preview_layout.xml"
+      ],
+      "files": [
+        "src/com/android/launcher3/Workspace.java",
+        "src/com/android/launcher3/CellLayout.java",
+        "src/com/android/launcher3/WorkspaceLayoutManager.java",
+        "lawnchair/src/app/lawnchair/LawnchairLauncher.kt"
+      ],
+      "reason": "Die ID workspace ist in den Launcher- und Preview-Layouts auf die Workspace-Ansicht gesetzt."
+    },
+    {
+      "resourceName": "hotseat",
+      "label": "Hotseat / Dock",
+      "feature": "Dock und App-Platzierung",
+      "layoutFiles": [
+        "res/layout/launcher.xml",
+        "lawnchair/res/layout/launcher.xml",
+        "res/layout/hotseat.xml",
+        "res/layout/launcher_preview_layout.xml"
+      ],
+      "files": [
+        "src/com/android/launcher3/Hotseat.java",
+        "lawnchair/src/app/lawnchair/hotseat/HotseatPagedView.kt",
+        "lawnchair/src/app/lawnchair/DeviceProfileOverrides.kt"
+      ],
+      "reason": "Die ID hotseat ist in den Launcher-Layouts als Include der nativen Hotseat-Ansicht deklariert."
+    },
+    {
+      "resourceName": "apps_view",
+      "label": "App-Übersicht",
+      "feature": "App-Drawer und App-Liste",
+      "layoutFiles": [
+        "res/layout/launcher.xml",
+        "lawnchair/res/layout/launcher.xml",
+        "res/layout/all_apps.xml"
+      ],
+      "files": [
+        "src/com/android/launcher3/allapps/ActivityAllAppsContainerView.java",
+        "src/com/android/launcher3/allapps/LauncherAllAppsContainerView.java",
+        "src/com/android/launcher3/allapps/AlphabeticalAppsList.java",
+        "lawnchair/src/app/lawnchair/allapps/AllAppsSearchInput.kt",
+        "lawnchair/src/app/lawnchair/allapps/LawnchairAlphabeticalAppsList.kt"
+      ],
+      "reason": "Die ID apps_view ist in den Launcher-Hauptlayouts als Include für all_apps definiert."
+    },
+    {
+      "resourceName": "page_indicator",
+      "label": "Seitenanzeige",
+      "feature": "Workspace-Navigation",
+      "layoutFiles": ["res/layout/launcher.xml", "lawnchair/res/layout/launcher.xml"],
+      "files": [
+        "src/com/android/launcher3/pageindicators/PageIndicator.java",
+        "src/com/android/launcher3/pageindicators/PageIndicatorDots.java",
+        "src/com/android/launcher3/PagedView.java"
+      ],
+      "reason": "Die ID page_indicator ist in den Launcher-Hauptlayouts an PageIndicatorDots gebunden."
+    },
+    {
+      "resourceName": "scrim_view",
+      "label": "Scrim / Hintergrundebene",
+      "feature": "Launcher-Zustände und Oberflächen",
+      "layoutFiles": ["res/layout/launcher.xml", "lawnchair/res/layout/launcher.xml"],
+      "files": [
+        "src/com/android/launcher3/views/ScrimView.java",
+        "src/com/android/launcher3/LauncherState.java",
+        "src/com/android/launcher3/statemanager/StateManager.java"
+      ],
+      "reason": "Die ID scrim_view ist in den Launcher-Hauptlayouts als ScrimView deklariert."
+    },
+    {
+      "resourceName": "overview_panel",
+      "label": "Übersichtsbereich",
+      "feature": "Recents und Launcher-Übersicht",
+      "layoutFiles": ["res/layout/launcher.xml", "lawnchair/res/layout/launcher.xml"],
+      "files": [
+        "src/com/android/launcher3/Launcher.java",
+        "quickstep/src/com/android/quickstep/LauncherActivityInterface.java",
+        "lawnchair/src/app/lawnchair/overview/LawnchairOverviewActionsView.kt",
+        "lawnchair/src/app/lawnchair/overview/TaskOverlayFactoryImpl.kt"
+      ],
+      "reason": "Die ID overview_panel ist in den Launcher-Hauptlayouts eingebunden; die aufgeführten Dateien sind die zugehörigen Einstiegspunkte für Launcher- und Quickstep-Übersicht."
+    }
+  ],
+  "features": [
+    {
+      "id": "workspace",
+      "name": "Homescreen und Arbeitsfläche",
+      "reuse": "direkt übernehmen",
+      "summary": "Workspace-Seiten, Zellenraster, Platzierung, Hotseat, Responsivität und zugehörige Zustandswechsel sind bereits nativ vorhanden.",
+      "files": [
+        "src/com/android/launcher3/Workspace.java",
+        "src/com/android/launcher3/CellLayout.java",
+        "src/com/android/launcher3/InvariantDeviceProfile.java",
+        "src/com/android/launcher3/DeviceProfile.java",
+        "lawnchair/src/app/lawnchair/LawnchairLauncher.kt",
+        "lawnchair/src/app/lawnchair/DeviceProfileOverrides.kt"
+      ],
+      "tests": [
+        "tests/src/com/android/launcher3/workspace/TaplWorkspaceTest.java",
+        "tests/src/com/android/launcher3/workspace/TaplTwoPanelWorkspaceTest.java",
+        "tests/multivalentTests/src/com/android/launcher3/WorkspacePageReorderTest.java"
+      ]
+    },
+    {
+      "id": "app-drawer",
+      "name": "App-Übersicht und App-Verwaltung",
+      "reuse": "direkt übernehmen",
+      "summary": "App-Liste, Raster, Scrollen, Profile, Fast-Scroll und Suchintegration sind in Launcher3 und Lawnchair vorhanden.",
+      "files": [
+        "src/com/android/launcher3/allapps/ActivityAllAppsContainerView.java",
+        "src/com/android/launcher3/allapps/AlphabeticalAppsList.java",
+        "src/com/android/launcher3/allapps/AllAppsRecyclerView.java",
+        "lawnchair/src/app/lawnchair/allapps/AllAppsSearchInput.kt",
+        "lawnchair/src/app/lawnchair/allapps/LawnchairAlphabeticalAppsList.kt"
+      ],
+      "tests": [
+        "tests/src/com/android/launcher3/allapps/TaplOpenCloseAllAppsTest.java",
+        "tests/src/com/android/launcher3/allapps/TaplAllAppsIconsWorkingTest.java",
+        "tests/src/com/android/launcher3/allapps/WorkProfileTest.java"
+      ]
+    },
+    {
+      "id": "search",
+      "name": "Suche",
+      "reuse": "direkt übernehmen, Quellen einzeln abstimmen",
+      "summary": "Launcher3-Suchfeld und Lawnchair-Suchanbieter für Apps, Kontakte, Einstellungen, Dateien, Berechnungen und weitere Quellen existieren bereits.",
+      "files": [
+        "src/com/android/launcher3/allapps/search/AllAppsSearchBarController.java",
+        "lawnchair/src/app/lawnchair/search/LawnchairSearchUiDelegate.kt",
+        "lawnchair/src/app/lawnchair/search/algorithms/LawnchairLocalSearchAlgorithm.kt",
+        "lawnchair/src/app/lawnchair/search/algorithms/LawnchairAppSearchAlgorithm.kt"
+      ],
+      "tests": [
+        "tests/src/com/android/launcher3/search/StringMatcherUtilityTest.java"
+      ]
+    },
+    {
+      "id": "folders",
+      "name": "Ordner und App-Paare",
+      "reuse": "direkt übernehmen",
+      "summary": "Ordneransicht, Icons, Seiten, Umordnung und Animationen sind Teil des vorhandenen nativen Codes.",
+      "files": [
+        "src/com/android/launcher3/folder/Folder.java",
+        "src/com/android/launcher3/folder/FolderIcon.java",
+        "src/com/android/launcher3/folder/FolderPagedView.java",
+        "src/com/android/launcher3/apppairs/AppPairIcon.java"
+      ],
+      "tests": [
+        "tests/multivalentTests/src/com/android/launcher3/folder/FolderTest.java",
+        "tests/multivalentTests/src/com/android/launcher3/folder/FolderPagedViewTest.java"
+      ]
+    },
+    {
+      "id": "widgets",
+      "name": "Widgets und Widget-Auswahl",
+      "reuse": "übernehmen; auf Geräten verifizieren",
+      "summary": "Native Widget-Hosts, Bindung, Konfiguration, Wiederherstellung und ein eigener Widget-Picker sind bereits integriert. Systemberechtigungen und Provider-Verhalten bleiben geräteabhängig.",
+      "files": [
+        "src/com/android/launcher3/widget/LauncherWidgetHolder.java",
+        "src/com/android/launcher3/widget/LauncherAppWidgetHostView.java",
+        "src/com/android/launcher3/dragndrop/PinWidgetFlowHandler.java",
+        "modules/widgetpicker",
+        "lawnchair/src/app/lawnchair/factory/LawnchairWidgetHolder.kt"
+      ],
+      "tests": [
+        "tests/src/com/android/launcher3/widget/TaplAddWidgetTest.java",
+        "tests/src/com/android/launcher3/widget/BindWidgetTest.java",
+        "modules/widgetpicker/tests/multivalentTests"
+      ]
+    },
+    {
+      "id": "drag-drop",
+      "name": "Drag-and-drop und Neuordnung",
+      "reuse": "direkt übernehmen",
+      "summary": "DragController, DragLayer, Reordering, Drop Targets und Workspace-Einfügen sind native Bestandsfunktionen.",
+      "files": [
+        "src/com/android/launcher3/dragndrop/DragController.java",
+        "src/com/android/launcher3/dragndrop/DragLayer.java",
+        "src/com/android/launcher3/dragndrop/LauncherDragController.java",
+        "src/com/android/launcher3/celllayout/ReorderAlgorithm.java"
+      ],
+      "tests": [
+        "tests/src/com/android/launcher3/workspace/TaplWorkspaceTest.java",
+        "tests/multivalentTests/src/com/android/launcher3/celllayout/ReorderPreviewAnimationTest.kt"
+      ]
+    },
+    {
+      "id": "gestures",
+      "name": "Gesten und Animationen",
+      "reuse": "übernehmen; Systemaktionen bedingt",
+      "summary": "Lawnchair hat einen konfigurierbaren GestureController und Handler; Systemaktionen hängen von OS-, Geräte- und Berechtigungsgrenzen ab.",
+      "files": [
+        "lawnchair/src/app/lawnchair/gestures/GestureController.kt",
+        "lawnchair/src/app/lawnchair/gestures/config/GestureHandlerConfig.kt",
+        "lawnchair/src/app/lawnchair/gestures/VerticalSwipeTouchController.kt",
+        "src/com/android/launcher3/anim/PendingAnimation.java",
+        "src/com/android/launcher3/WorkspaceStateTransitionAnimation.java"
+      ],
+      "tests": [
+        "tests/multivalentTests/src/app/lawnchair/gestures/PanToMoveControllerTest.kt"
+      ]
+    },
+    {
+      "id": "settings",
+      "name": "Einstellungen und Präferenzen",
+      "reuse": "direkt übernehmen, Datenmigration schützen",
+      "summary": "Die Einstellungsaktivität ist Compose-basiert; Launcher- und Lawnchair-Präferenzen besitzen bereits mehrere Speicherpfade, die nicht leichtfertig vereinheitlicht werden dürfen.",
+      "files": [
+        "lawnchair/src/app/lawnchair/ui/preferences/PreferenceActivity.kt",
+        "lawnchair/src/app/lawnchair/ui/preferences/Preferences.kt",
+        "lawnchair/src/app/lawnchair/preferences/PreferenceManager.kt",
+        "lawnchair/src/app/lawnchair/preferences2/PreferenceManager2.kt",
+        "src/com/android/launcher3/LauncherPrefs.kt"
+      ],
+      "tests": [
+        "tests/multivalentTests/src/com/android/launcher3/LauncherPrefsTest.kt",
+        "tests/multivalentTests/src/com/android/launcher3/InMemoryLauncherPrefsTest.kt"
+      ]
+    },
+    {
+      "id": "visual",
+      "name": "Themes, Icons, Fonts und Wallpaper",
+      "reuse": "direkt übernehmen, Design gezielt ändern",
+      "summary": "ThemeProvider, Farbmodelle, Icon-Packs, Formen, Fonts und Wallpaper-Unterstützung existieren bereits.",
+      "files": [
+        "lawnchair/src/app/lawnchair/theme/ThemeProvider.kt",
+        "lawnchair/src/app/lawnchair/theme/color/ColorMode.kt",
+        "lawnchair/src/app/lawnchair/icons/LawnchairIconProvider.kt",
+        "lawnchair/src/app/lawnchair/icons/LawnchairThemeManager.kt",
+        "lawnchair/src/app/lawnchair/font/FontManager.kt",
+        "lawnchair/src/app/lawnchair/wallpaper/WallpaperManagerCompat.kt"
+      ],
+      "tests": [
+        "tests/multivalentTests/src/app/lawnchair/icons/LawnchairThemeManagerTest.kt",
+        "tests/multivalentTests/src/com/android/launcher3/workspace/ThemeIconsTest.java"
+      ]
+    },
+    {
+      "id": "quickstep",
+      "name": "Recents, Quickstep und Systemnavigation",
+      "reuse": "bedingt übernehmen",
+      "summary": "Quickstep-Code ist vorhanden; die README nennt QuickSwitch für Android 15–16 mit Root-Anforderung. Die Release-Konfiguration begrenzt Quickstep auf SDK 35–37. Debug-Grenzen allein garantieren keine Gerätekompatibilität.",
+      "files": [
+        "quickstep/src/com/android/quickstep/TouchInteractionService.java",
+        "quickstep/src/com/android/quickstep/LauncherSwipeHandlerV2.java",
+        "quickstep/src/com/android/quickstep/LauncherActivityInterface.java",
+        "lawnchair/src/app/lawnchair/LawnchairApp.kt",
+        "lawnchair/src/app/lawnchair/compat"
+      ],
+      "tests": [
+        "quickstep/tests/multivalentTests/src/com/android/quickstep/LauncherSwipeHandlerV2Test.kt",
+        "quickstep/tests/multivalentTests/src/com/android/quickstep/RecentsAnimationDeviceStateTest.kt"
+      ]
+    },
+    {
+      "id": "backup",
+      "name": "Datenbank, Migration und Backup",
+      "reuse": "übernehmen; besonders sorgfältig absichern",
+      "summary": "Launcher3 speichert Workspace-Daten über ModelDbController und LauncherProvider; Lawnchair besitzt zusätzlich Backup-/Restore-Logik für Einstellungen und Layout.",
+      "files": [
+        "src/com/android/launcher3/LauncherProvider.java",
+        "src/com/android/launcher3/model/ModelDbController.java",
+        "src/com/android/launcher3/model/LoaderTask.java",
+        "lawnchair/src/app/lawnchair/backup/LawnchairBackup.kt",
+        "lawnchair/src/app/lawnchair/data/AppDatabase.kt"
+      ],
+      "tests": [
+        "tests/src/com/android/launcher3/provider/LauncherDbUtilsTest.java",
+        "tests/src/com/android/launcher3/model/LoaderTaskTest.kt"
+      ]
+    },
+    {
+      "id": "smartspace",
+      "name": "Smartspace, Feed, QSB und Vorhersagen",
+      "reuse": "übernehmen; externe Abhängigkeiten prüfen",
+      "summary": "Bestehende Implementierungen und Integrationen sind vorhanden. Externe Provider, Berechtigungen und installierte Begleitdienste bestimmen, was auf einem konkreten Gerät funktioniert.",
+      "files": [
+        "lawnchair/src/app/lawnchair/FeedBridge.kt",
+        "lawnchair/src/app/lawnchair/nexuslauncher/OverlayCallbackImpl.kt",
+        "lawnchair/src/app/lawnchair/qsb/LawnQsbLayout.kt",
+        "lawnchair/src/app/lawnchair/smartspace/SmartspacerView.kt",
+        "lawnchair/src/app/lawnchair/predictions/LawnchairPredictionManager.kt"
+      ],
+      "tests": []
+    }
+  ]
+}
