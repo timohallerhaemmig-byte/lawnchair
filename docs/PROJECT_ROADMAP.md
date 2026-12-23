@@ -451,3 +451,125 @@ Ein Test, der nicht ausgeführt werden konnte, wird als **nicht getestet** marki
 | Version | Datum | Änderung |
 |---|---|---|
 | 1.0 | 23.12.2026 | Erste verbindliche Projektphasen, Funktionsgruppen, Qualitätskriterien und Interaktionsablauf festgelegt. |
+
+
+---
+
+## 11. Verbindliche Qualitätsgrundsätze – Ergänzung 1.1
+
+Diese Regeln gelten ab sofort für alle Phasen und haben Vorrang vor einer schnellen Fertigmeldung.
+
+### 11.1 Kein Try-and-Fail als Arbeitsmethode
+
+- Keine Implementierung auf Basis unbestätigter Annahmen, wenn die betroffene Code-Stelle, Schnittstelle oder Abhängigkeit geprüft werden kann.
+- Vor dem Schreiben: relevante Implementierungen, Aufrufer, Datenflüsse, Build-Konfiguration und vorhandene Tests lesen.
+- Vor einem Architekturentscheid: Alternativen, technische Grenzen, Ausfallmodi und Rückfallweg bewerten.
+- Vor dem Ändern: ein klares Soll-Verhalten und messbare Akzeptanzkriterien definieren.
+- Nach dem Ändern: Diff kontrollieren, Tests ausführen und tatsächliche Ergebnisse dokumentieren.
+- Fehlgeschlagene Tests werden analysiert und gezielt behoben; nicht durch zufällige Änderungen oder das Abschalten von Prüfungen umgangen.
+- Wenn die technische Umgebung eine Prüfung nicht ermöglicht, wird das als offene Prüfung dokumentiert. Es wird nicht behauptet, sie sei bestanden.
+
+### 11.2 Analyse vor Übernahme oder Neuentwicklung
+
+Für jede Bestandsfunktion wird eine Übernahmeentscheidung dokumentiert:
+- direkt übernehmen,
+- übernehmen und gezielt erweitern,
+- nur unter bestimmten Android-/Gerätebedingungen übernehmen,
+- ersetzen (mit Begründung und Migrationsplan),
+- neu entwickeln (wenn keine geeignete Bestandsfunktion vorhanden ist).
+
+Eine Neuentwicklung ist nur dann gerechtfertigt, wenn der Bestand den abgestimmten Bedarf nachweislich nicht erfüllt. Funktionsverlust, API-Inkompatibilität, Berechtigungen, Herstellerunterschiede, externe Provider, Datenmigration und Lizenzbedingungen werden einzeln betrachtet.
+
+### 11.3 Studio ist ein Entwicklungswerkzeug, kein Launcher-Ersatz
+
+- Die Browseroberfläche darf keine native Android-Funktion vortäuschen.
+- Native Laufzeitansichten werden möglichst von einem echten Emulator/Gerät bezogen.
+- Modellbasierte Vorschau, Screenshot-Spiegelung und Simulation sind im Studio klar getrennte Modi.
+- Exakte Code-Zuordnungen erscheinen nur mit nachvollziehbarem Beleg (z. B. geprüfte Ressourcen-ID, View-Metadaten oder später ein expliziter Debug-Tag).
+- Unbekannte Zuordnungen bleiben unbekannt; Dateipfade werden nicht geraten.
+- Schreibzugriffe auf Launcher-Code, Einstellungen und Datenbanken benötigen einen separaten Freigabe-, Diff-, Validierungs- und Rückfallprozess.
+
+### 11.4 Verbindlicher Qualitätsablauf pro Änderung
+
+1. **Verstehen:** Bestand und Aufrufer lesen; betroffene Funktion und Abhängigkeiten erfassen.
+2. **Planen:** Lösung und Alternativen abwägen; Testfälle vorab festlegen.
+3. **Umsetzen:** kleine, isolierte Änderung ohne unnötige Nebenwirkungen.
+4. **Prüfen:** Syntax, Typen, Build, Unit-/Integrationstests und Geräteverhalten passend zum Änderungstyp.
+5. **Selbstreview:** Diff, Fehlerpfade, Berechtigungen, Datenintegrität, Accessibility und responsive Verhalten kontrollieren.
+6. **Dokumentieren:** Ergebnis, Testnachweis, Einschränkungen und Folgearbeiten festhalten.
+7. **Freigeben:** bei grossen Architektur- oder Designentscheidungen Rücksprache mit dem Nutzer halten.
+
+### 11.5 Studio-Sicherheitsregeln
+
+- Studio standardmässig nur lokal an 127.0.0.1 binden.
+- Keine offenen Netzwerk- oder Cloud-Endpunkte ohne ausdrückliche Entscheidung.
+- ADB nur für aktuell erkannte und vom Nutzer ausgewählte Geräte verwenden.
+- Keine frei formulierbaren Shell-Kommandos aus dem Browser entgegennehmen.
+- Eingaben auf explizit erlaubte Aktionen und geprüfte Koordinaten beschränken.
+- UI-Hierarchie als nicht vertrauenswürdige Eingabe behandeln; XML sicher parsen und Text nie als HTML einsetzen.
+- Keine Projektdateien, Launcher-Einstellungen oder Nutzerdaten ohne expliziten Schreibworkflow ändern.
+- Geräte- und Browserverbindungen, Berechtigungen und Fehlerzustände sichtbar machen.
+
+---
+
+## 12. Ergänzung des Arbeitsplans: Übernahmeanalyse und Studio
+
+### Phase 1A – Übernahmeanalyse des Lawnchair-/Launcher3-Bestands
+
+Zusätzlich zum Funktionsinventar:
+- die vollständigen Modul- und Source-Set-Grenzen abbilden,
+- Launcher3-Kern, Lawnchair-Erweiterungen, Quickstep, Widget-Picker, SystemUI-/Window-Management-Abhängigkeiten trennen,
+- für jede Funktion konkrete Klassen, Ressourcen, Manifest-Einträge, Einstellungen, Datenmodelle und Tests erfassen,
+- prüfen, welche Bestandteile direkt übernommen werden können und welche System-/Gerätebedingungen besitzen,
+- Drittanbieter-Abhängigkeiten und Lizenzpflichten vor einer Release-Entscheidung prüfen,
+- eine Funktionsmatrix mit Belegstellen und Konfidenz erstellen.
+
+**Abnahme:** Jede Kernfunktion besitzt eine begründete Übernahmeentscheidung; ungeprüfte Bereiche sind ausdrücklich markiert.
+
+### Phase 1B – Studio-Architektur und technische Machbarkeit
+
+- Native LauncherPreviewRenderer-Vorschau und echte Geräte-Screenshot-Spiegelung klar trennen.
+- ADB-Verbindung, Geräteauswahl, Screen-Capture, Touch-Eingaben und UIAutomator-Hierarchie prüfen.
+- Exakte UI-zu-Code-Zuordnung nur auf Basis nachweisbarer Ressourcen-IDs oder expliziter Debug-Metadaten zulassen.
+- Browsergrenzen bei Widgets, Quickstep, Systemleisten, Insets und Animationen dokumentieren.
+- Sicherheitsgrenzen, Fehlerzustände und Teststrategie festlegen.
+
+### Phase 8A – Studio-Grundversion
+
+Lieferumfang:
+- lokaler Browser-Server,
+- Geräte-/Emulator-Erkennung über ADB,
+- echter Gerätescreenshot mit automatischer Aktualisierung,
+- kontrollierte Tap-/Swipe-Eingabe und freigegebene Systemtasten,
+- UIAutomator-Hierarchie-Inspektor,
+- geprüfter Funktions-Quellindex,
+- lokale Sicherheitsgrenzen und automatisierte Tests.
+
+**Abnahme:** Unit-/API-Tests bestanden; Startanleitung nachvollziehbar; reale Geräteprüfung separat nachgewiesen.
+
+### Phase 8B – Studio-Integration und Ausbau
+
+Erst nach der Grundversion:
+- Launcher-spezifische Debug-IDs/Metadaten ergänzen,
+- Zuordnung von UI-Knoten zu Kotlin-/Java-/Compose-Komponenten erweitern,
+- native LauncherPreviewRenderer-Vorschau in Studio als separates Layout-/Geräteprofil-Werkzeug anbinden,
+- Gerätestatus, Logs, Testresultate und Build-Artefakte integrieren,
+- Änderungen über kontrollierte Diffs, Tests und explizite Bestätigung anwenden,
+- Hot Reload nur dort einführen, wo es technisch reproduzierbar und sicher möglich ist.
+
+**Abnahme:** Keine simulierte Funktion wird als native Laufzeitfunktion ausgegeben; Änderungen sind nachvollziehbar und rücknehmbar.
+
+### Aktueller Zusatzstatus zum 23.12.2026
+
+- Die Bestandsstruktur wurde mit dem rekursiven Git-Baum erfasst; die Übernahmeanalyse ist begonnen, aber noch nicht vollständig.
+- Die ersten 12 grossen Funktionsgruppen sind in einem Studio-Quellindex beschrieben. Das ist eine Arbeitslandkarte, noch kein vollständiges Funktionsinventar.
+- Eine lokale Studio-Grundversion wurde im Repository angelegt. Sie wurde noch nicht auf einem real verbundenen Android-Gerät ausgeführt.
+- Die automatisierte Studio-Testpipeline muss nach dem ersten Push ausgewertet werden.
+- Es wurde kein Android-Launcher-Code, keine Launcher-Datenbank und keine Nutzer-Einstellung geändert.
+- Noch kein APK-Build oder Geräte-/Emulator-Abnahmetest für diese Änderung wurde ausgeführt.
+
+### Änderungsprotokoll
+
+| Version | Datum | Änderung |
+|---|---|---|
+| 1.1 | 23.12.2026 | Qualitätsgrundsätze gegen Try-and-Fail, belegbasierte Übernahmeanalyse, Studio-Sicherheitsregeln und Studio-Phasen ergänzt. |
