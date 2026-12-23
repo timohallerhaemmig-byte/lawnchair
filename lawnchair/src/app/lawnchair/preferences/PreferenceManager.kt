@@ -179,6 +179,7 @@ class PreferenceManager @Inject constructor(
     val hotseatQsbCornerRadius = FloatPref("pref_hotseatQsbCornerRadius", 1F, recreate)
     val hotseatQsbAlpha = IntPref("pref_searchHotseatTranparency", 100, recreate)
     val hotseatQsbStrokeWidth = FloatPref("pref_searchStrokeWidth", 0F, recreate)
+
     // The default dock uses a restrained glass surface; explicit user choices remain untouched.
     val hotseatBG = BoolPref("pref_hotseatBG", true, recreate)
     val hotseatBGHorizontalInsetLeft = IntPref(
