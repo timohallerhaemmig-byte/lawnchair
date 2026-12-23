@@ -135,7 +135,7 @@
       "tests": [
         "tests/src/com/android/launcher3/workspace/TaplWorkspaceTest.java",
         "tests/src/com/android/launcher3/workspace/TaplTwoPanelWorkspaceTest.java",
-        "tests/multivalentTests/src/com/android/launcher3/WorkspacePageReorderTest.java"
+        "tests/multivalentTests/src/com/android/launcher3/WorkspacePageReorderTest.kt"
       ]
     },
     {
@@ -183,8 +183,8 @@
         "src/com/android/launcher3/apppairs/AppPairIcon.java"
       ],
       "tests": [
-        "tests/multivalentTests/src/com/android/launcher3/folder/FolderTest.java",
-        "tests/multivalentTests/src/com/android/launcher3/folder/FolderPagedViewTest.java"
+        "tests/multivalentTests/src/com/android/launcher3/folder/FolderTest.kt",
+        "tests/multivalentTests/src/com/android/launcher3/folder/FolderPagedViewTest.kt"
       ]
     },
     {
@@ -269,7 +269,7 @@
       ],
       "tests": [
         "tests/multivalentTests/src/app/lawnchair/icons/LawnchairThemeManagerTest.kt",
-        "tests/multivalentTests/src/com/android/launcher3/workspace/ThemeIconsTest.java"
+        "tests/src/com/android/launcher3/workspace/ThemeIconsTest.java"
       ]
     },
     {
@@ -282,7 +282,7 @@
         "quickstep/src/com/android/quickstep/LauncherSwipeHandlerV2.java",
         "quickstep/src/com/android/quickstep/LauncherActivityInterface.java",
         "lawnchair/src/app/lawnchair/LawnchairApp.kt",
-        "lawnchair/src/app/lawnchair/compat"
+        "lawnchair/src/app/lawnchair/util/Compatibility.kt"
       ],
       "tests": [
         "quickstep/tests/multivalentTests/src/com/android/quickstep/LauncherSwipeHandlerV2Test.kt",
